@@ -1044,6 +1044,11 @@ if(form) form.addEventListener("submit",async e=>{
       headers:{"Accept":"application/json"}
     });
     if(!response.ok)throw new Error("Formspree submission failed");
+     if (typeof gtag === 'function') {
+  gtag('event', 'conversion', {
+    'send_to': 'AW-816373735/0yS7CNHd-sUdEOe_o4UD'
+  });
+}
     success.classList.add("show");
     form.reset();
     success.scrollIntoView({behavior:"smooth",block:"center"});
