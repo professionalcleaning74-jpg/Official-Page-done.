@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-816373735"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-816373735');
+</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Contact & Free Quote | The Professional Cleaners | GTA</title>
@@ -858,6 +866,14 @@ if(form) form.addEventListener("submit",async e=>{
       headers:{"Accept":"application/json"}
     });
     if(!response.ok)throw new Error("Formspree submission failed");
+    // Track only successful quote submissions; tracking must not interrupt the form.
+    try {
+      if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {'send_to': 'AW-816373735/0yS7CNHd-sUdEOe_o4UD'});
+      }
+    } catch (trackingError) {
+      console.warn('Quote conversion tracking failed:', trackingError);
+    }
     success.classList.add("show");
     form.reset();
     success.scrollIntoView({behavior:"smooth",block:"center"});
