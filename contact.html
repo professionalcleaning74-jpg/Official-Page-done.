@@ -14,7 +14,7 @@
 <title>Contact & Free Quote | The Professional Cleaners | GTA</title>
 <meta name="description" content="Request a free cleaning quote or call (647) 620-2963. Residential and commercial cleaning across the Greater Toronto Area." />
 <meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://www.theprofessionalcleaners.ca/contact.html" />
+<link rel="canonical" href="https://theprofessionalcleanersgta.ca/contact.html" />
 <link rel="icon" type="image/png" href="logo.png" />
 <link rel="apple-touch-icon" href="logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -584,8 +584,10 @@ footer.site-footer{background:var(--ink);color:#aebec1;padding:64px 0 0}
 
     <div class="contact-grid">
       <div class="form-wrap">
-        <div class="form-success" id="formSuccess">Thanks! Your request has been received. We'll be in touch shortly with your free cleaning quote.</div>
+        <div class="form-success" id="formSuccess" role="status" aria-live="polite">Thanks! Your request has been received. We'll be in touch shortly with your free cleaning quote.</div>
         <form id="quoteForm" novalidate>
+          <p>Commercial clients: request your free cleaning assessment and 15% off your first commercial cleaning service.</p>
+          <p>For cleaning service inquiries only.</p>
           <div class="form-grid">
             <div class="field full"><label for="f-name">Full name *</label><input id="f-name" name="name" type="text" placeholder="Your full name" autocomplete="name" required><span class="err">Please enter your name.</span></div>
 
@@ -597,14 +599,14 @@ footer.site-footer{background:var(--ink);color:#aebec1;padding:64px 0 0}
               <select id="f-ptype" name="property_type">
                 <option value="" selected disabled>Select property type</option>
                 <option>House</option><option>Condo</option><option>Apartment</option>
-                <option>Office</option><option>Commercial Space</option>
+                <option>Office</option><option>Commercial Space</option><option>Gym / Fitness Centre</option><option>Medical / Dental Clinic</option><option>School / Academy</option><option>Retail Store</option><option>Construction Site</option>
                 <option>Rental Property</option><option>Other</option>
               </select><span class="err">Please choose a property type.</span></div>
 
             <div class="field"><label for="f-service">Service needed *</label>
               <select id="f-service" name="service" required>
                 <option value="" selected disabled>Select a service</option>
-                <option>Commercial Cleaning</option>
+                <option>Commercial Cleaning</option><option>Gym / Fitness Centre Cleaning</option><option>Medical / Dental Office Cleaning</option><option>School Cleaning</option><option>Retail Cleaning</option>
                 <option>Office Cleaning</option>
                 <option>Post-Construction Cleaning</option>
                 <option>Janitorial Services</option>
@@ -638,7 +640,7 @@ footer.site-footer{background:var(--ink);color:#aebec1;padding:64px 0 0}
               <span class="checkline"><input id="f-supplies" name="supplies" type="checkbox"> <label for="f-supplies" style="margin:0;font-weight:500;font-family:var(--text);color:var(--body)">Yes, I'd like supplies and equipment included</label></span>
             </div>
 
-            <div class="field full"><label for="f-notes">Additional details</label><textarea id="f-notes" name="notes" rows="4" placeholder="Tell us about priorities — bathrooms, kitchen, floors, pet areas, appliances, specific rooms…"></textarea></div>
+            <div class="field full"><label for="f-notes">Additional details</label><textarea id="f-notes" name="notes" rows="4" placeholder="Tell us about your facility, cleaning frequency, square footage, preferred schedule or home cleaning priorities…"></textarea></div>
 
             <div class="field full"><label for="f-photo">Optional photo upload</label>
               <label class="file-up">
@@ -826,6 +828,11 @@ document.querySelectorAll(".faq-item .faq-q").forEach(btn=>{
    ============================================================ */
 const form=document.getElementById("quoteForm");
 const success=document.getElementById("formSuccess");
+try {
+  const draft=JSON.parse(sessionStorage.getItem("tpcQuoteDraft")||"null");
+  sessionStorage.removeItem("tpcQuoteDraft");
+  if(draft) ["name","phone","service"].forEach(key=>{const field=document.getElementById("f-"+key); if(field && typeof draft[key]==="string") field.value=draft[key];});
+} catch (_) {}
 
 function markField(input,valid){
   const field=input.closest(".field");
@@ -858,7 +865,7 @@ if(form) form.addEventListener("submit",async e=>{
   }
 
   const submitButton=form.querySelector('[type="submit"]');
-  if(submitButton)submitButton.disabled=true;
+  if(submitButton){if(submitButton.disabled)return;submitButton.disabled=true;submitButton.textContent="Sending your request…";}
   try{
     const response=await fetch("https://formspree.io/f/xzerzrnd",{
       method:"POST",
@@ -882,7 +889,7 @@ if(form) form.addEventListener("submit",async e=>{
     console.error("Quote request failed:",error);
     alert("Your quote request could not be sent. Please call us at 647-620-2963 or try again.");
   }finally{
-    if(submitButton)submitButton.disabled=false;
+    if(submitButton){submitButton.disabled=false;submitButton.textContent="Get My Cleaning Quote";}
   }
 });
 
