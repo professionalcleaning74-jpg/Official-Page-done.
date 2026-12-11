@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <script async src="https://www.googletagmanager.com/gtm.js?id=AW-816373735"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-816373735"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'AW-816373735');
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Professional Cleaners | GTA Cleaning Services</title>
-<meta name="description" content="Professional residential and commercial cleaning across Richmond Hill, Vaughan, Toronto, and the GTA. Request a free cleaning quote today." />
+<title>Commercial Cleaning Richmond Hill &amp; York Region | The Professional Cleaners</title>
+<meta name="description" content="Commercial cleaning in Richmond Hill and York Region for offices, gyms, clinics, schools and retail. Request a free assessment and 15% off your first commercial cleaning." />
 <meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://www.theprofessionalcleaners.ca/" />
+<link rel="canonical" href="https://theprofessionalcleanersgta.ca/" />
 <link rel="icon" type="image/png" href="logo.png" />
 <link rel="apple-touch-icon" href="logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -562,9 +564,10 @@ footer.site-footer{background:var(--ink);color:#aebec1;padding:64px 0 0}
     <div class="hero-grid">
       <div>
         <span class="eyebrow">Commercial Cleaning · Greater Toronto Area</span>
-        <h1>Commercial Cleaning <span class="hl">for Offices, Factories &amp; Gyms</span></h1>
-        <p class="sub">Reliable, detail-focused commercial cleaning for businesses across the Greater Toronto Area. We handle large spaces and recurring contracts — and we're trusted by commercial clients throughout the GTA.</p>
+        <h1>Commercial Cleaning <span class="hl">in Richmond Hill &amp; York Region</span></h1>
+        <p class="sub">Reliable, detail-focused cleaning for offices, gyms, clinics, schools, retailers and industrial spaces. Serving Richmond Hill, Vaughan, Markham and the GTA with flexible recurring cleaning plans.</p>
 
+        <p class="sub"><strong>Free cleaning assessment + 15% off your first commercial cleaning service.</strong></p>
         <div class="hero-actions">
           <a href="contact.html" class="btn btn--primary btn--lg">Request a Free Quote</a>
           <a href="#" class="btn btn--ghost btn--lg call-link">
@@ -601,7 +604,7 @@ footer.site-footer{background:var(--ink);color:#aebec1;padding:64px 0 0}
             <option>Other</option>
           </select>
         </div>
-        <a href="contact.html" class="btn btn--primary btn--block btn--lg">Get My Free Quote</a>
+        <a id="quickQuoteLink" href="contact.html#quote" class="btn btn--primary btn--block btn--lg">Continue to Free Quote</a>
         <p class="qc-foot">Prefer to talk? <a href="#" class="call-link">Call now</a></p>
       </div>
     </div>
@@ -1002,6 +1005,11 @@ document.querySelectorAll(".faq-item .faq-q").forEach(btn=>{
    Front-end only. Connect to your backend / form service to
    actually receive submissions (see comment above the form).
    ============================================================ */
+document.getElementById("quickQuoteLink").addEventListener("click",()=>{
+  try {
+    sessionStorage.setItem("tpcQuoteDraft",JSON.stringify({name:document.getElementById("h-name").value,phone:document.getElementById("h-phone").value,service:document.getElementById("h-service").value}));
+  } catch (_) {}
+});
 const form=document.getElementById("quoteForm");
 const success=document.getElementById("formSuccess");
 
@@ -1046,7 +1054,7 @@ if(form) form.addEventListener("submit",async e=>{
     if(!response.ok)throw new Error("Formspree submission failed");
      if (typeof gtag === 'function') {
   gtag('event', 'conversion', {
-    'send_to': 'AW-816373735/0yS7CNHd-sUdEOe_o4UD'
+    'send_to': 'AW-816373735/ZRoLCIjR78kdEOe_o4UD'
   });
 }
     success.classList.add("show");
